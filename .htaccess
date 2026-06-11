@@ -1,0 +1,47 @@
+# Htaccess for Diagnosis System Security
+
+# Enable mod_rewrite
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /WEBSITE_DOMBA/
+    
+    # Block direct access to config folder
+    RewriteRule ^config/.*$ - [F]
+    
+    # Block direct access to fuzzy folder
+    RewriteRule ^fuzzy/.*$ - [F]
+    
+    # Block direct access to includes folder
+    RewriteRule ^includes/.*$ - [F]
+</IfModule>
+
+# Set default character encoding
+AddDefaultCharset utf-8
+
+# Disable directory listing
+Options -Indexes
+
+# Set default document
+DirectoryIndex index.php
+
+# Error Pages
+ErrorDocument 400 "Bad Request"
+ErrorDocument 401 "Authorization Required"
+ErrorDocument 403 "Access Forbidden"
+ErrorDocument 404 "Page Not Found"
+ErrorDocument 500 "Internal Server Error"
+
+# Prevent access to sensitive files
+<FilesMatch "\.sql$|\.sql\.bak$|\.sql\.gz$">
+    Deny from all
+</FilesMatch>
+
+# Protect htaccess file
+<FilesMatch "^\.ht">
+    Deny from all
+</FilesMatch>
+
+# Protect config files
+<FilesMatch "\.(env|config|json)$">
+    Deny from all
+</FilesMatch>

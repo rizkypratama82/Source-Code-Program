@@ -1,0 +1,90 @@
+# Git Ignore untuk Sistem Diagnosis Penyakit Domba
+
+# Backup files
+*.bak
+*.backup
+*.sql.gz
+*.sql.zip
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Config files (sensitive data)
+config/koneksi_local.php
+config/.env
+.env
+
+# Cache files
+*.cache
+cache/
+temp/
+
+# Log files
+*.log
+logs/
+
+# Node modules (jika ada)
+node_modules/
+
+# Compiled files
+*.class
+*.o
+*.so
+
+# PHP cache
+.php_cs.cache
+
+# Database exports
+exports/
+backups/
+
+# Session files
+sessions/
+tmp/
+
+# Admin uploads (jika ada)
+uploads/
+admin_uploads/
+
+#Testing files
+test_*.php
+
+# Documentation
+*.docx
+*.xlsx
+*.pptx
+
+# Large files
+*.iso
+*.dmg
+
+# Package managers
+composer.lock
+
+# IDE specific folders
+.vscode
+.idea
+.sublime-project
+.sublime-workspace
+
+#Environment specific
+LOCAL_CONFIG.php
+
+# Sensitive information
+credentials.txt
+passwords.txt
+secrets.txt
